@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáng Sinh An Lành - Merry Christmas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Quicksand:wght@400;600&display=swap');
+
+        :root {
+            --primary-red: #d42426;
+            --primary-green: #165b33;
+            --gold: #f8b229;
+            --snow: #f0f0f0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #1a472a 0%, #0d2b1d 100%);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--snow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* Hiệu ứng tuyết rơi */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            font-size: 1em;
+            font-family: Arial;
+            text-shadow: 0 0 1px #000;
+            user-select: none;
+            z-index: 1;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+
+        /* Container chính */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            max-width: 90%;
+            width: 500px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+
+        p.wish {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 20px 0;
+            color: #e0e0e0;
+        }
+
+        .tree-icon {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(255,215,0,0.5));
+            animation: spin-tree 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes spin-tree {
+            from { transform: rotate(-10deg); }
+            to { transform: rotate(10deg); }
+        }
+
+        .btn-open {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(212, 36, 38, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.05);
+            background: #ff2e31;
+            box-shadow: 0 0 20px rgba(255, 46, 49, 0.6);
+        }
+
+        /* Hộp quà ẩn */
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(255,255,255,0.3);
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .music-control {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid white;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .music-control:hover { background: var(--primary-red); border-color: var(--primary-red); }
+
+        /* Responsive cho mobile */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .card-container { padding: 25px; width: 85%; }
+            .wish { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="music-control" onclick="toggleMusic()" title="Bật/Tắt nhạc">
+        🎵
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://docs.google.com/uc?export=download&id=1W5-i_kO_Yg739XwR6eK6bFj1kZk_K5Jz" type="audio/mp3">
+        </audio>
+
+    <div class="card-container">
+        <div class="tree-icon">🎄</div>
+        <h1>Merry Christmas</h1>
+        <p class="wish">Quà giáng sinh của bé đây ạ! Chúc cho bé by cưng của Quang Sang có một ngày giáng sinh an lành và mãi luôn luôn hạnh phúc với anh ạ!</p>
+        
+        <button class="btn-open" onclick="openGift()">Nhận Quà Nè 🎁</button>
+
+        <div class="hidden-message" id="gift-content">
+            <h3 style="color: var(--gold)">🎅 Ho Ho Ho!</h3>
+            <p>Quà Quang Sang sẽ gửi tặng em yêu vào ngày chúng ta đi chữa lành sắp tới ạ! Mãi cưng</p>
+            <p style="font-size: 2rem;">❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Tạo hiệu ứng tuyết rơi
+        function createSnow() {
+            const snow = document.createElement('div');
+            snow.innerHTML = '❄';
+            snow.classList.add('snowflake');
+            
+            // Vị trí ngẫu nhiên
+            snow.style.left = Math.random() * 100 + 'vw';
+            
+            // Kích thước ngẫu nhiên
+            const size = Math.random() * 1.5 + 0.5; 
+            snow.style.fontSize = size + 'em';
+            
+            // Tốc độ rơi ngẫu nhiên
+            const duration = Math.random() * 3 + 2;
+            snow.style.animationDuration = duration + 's';
+            
+            // Độ mờ ngẫu nhiên
+            snow.style.opacity = Math.random();
+
+            document.body.appendChild(snow);
+
+            // Xóa tuyết khi rơi xong để nhẹ máy
+            setTimeout(() => {
+                snow.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createSnow, 100);
+
+        // Xử lý mở quà
+        function openGift() {
+            const giftDiv = document.getElementById('gift-content');
+            const btn = document.querySelector('.btn-open');
+            
+            if (giftDiv.style.display === 'block') {
+                giftDiv.style.display = 'none';
+                btn.innerText = "Nhận Quà Nè 🎁";
+            } else {
+                giftDiv.style.display = 'block';
+                btn.innerText = "Đóng Lại ❌";
+                // Tự động bật nhạc khi mở quà nếu chưa bật
+                var audio = document.getElementById("bg-music");
+                if (audio.paused) {
+                    audio.play();
+                }
+            }
+        }
+
+        // Xử lý bật tắt nhạc
+        function toggleMusic() {
+            var audio = document.getElementById("bg-music");
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+    </script>
+</body>
+</html>
